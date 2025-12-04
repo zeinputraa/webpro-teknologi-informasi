@@ -17,6 +17,7 @@
                     <tr>
                         <th>Nama</th>
                         <th>Harga</th>
+                        <th>Varian</th>
                         <th>Aksi</th>
                     </tr>
                 </thead>
@@ -26,8 +27,19 @@
                         <td>{{ $product->name }}</td>
                         <td>{{ $product->price }}</td>
                         <td>
+                            <ul>
+                                @forelse($product->variants as $variant)
+                                <li>{{ $variant->name }}</li>
+                                @empty
+                                <li><em>Tidak ada varian</em></li>
+                                @endforelse
+                            </ul>
+                        </td>
+                        <td>
                             <a href="{{ route('products.edit', $product->id) }}" class="btn btn-sm btn-primary">Edit</a>
-                            <form method="POST" action="{{ route('products.destroy', $product->id) }}" style="display:inline" onsubmit="return confirm('Yakin hapus?')">
+                            <a href="{{ route('variants.create', ['product_id' => $product->id]) }}"class="btn btn-sm btn-success">Tambah Varian</a>
+                            <form method="POST" action="{{ route('products.destroy', $product->id) }}"
+                                style="display:inline" onsubmit="return confirm('Yakin hapus?')">
                                 @csrf
                                 @method('DELETE')
                                 <button class="btn btn-sm btn-danger">Hapus</button>
@@ -40,5 +52,5 @@
         </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-@endsection
+    </body>
+    @endsection
